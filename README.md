@@ -1,7 +1,7 @@
 # PS2VC — PlayStation 2 Video Converter
 
 <p align="center">
-  <img src="assets/ps2vc-hero.jpg" alt="PS2VC — PlayStation 2 Video Converter" width="100%" />
+  <img src="assets/ps2vc-hero.png" alt="PS2VC — PlayStation 2 Video Converter" width="100%" />
 </p>
 
 <p align="center">
