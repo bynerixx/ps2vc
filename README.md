@@ -1,151 +1,225 @@
 <div align="center">
-  <img src="assets/ps2vc-hero.png" alt="PS2VC — PlayStation 2 video conversion" width="94%" />
-
+  <img src="assets/ps2vc-hero.png" alt="PS2VC — PlayStation 2 Video Converter" width="96%" />
   <h1>PS2VC</h1>
-  <p><strong>Modern videos. Old-school hardware.</strong></p>
-  <p>Turn everyday video files into PS2-friendly AVI —<br />with batch conversion, practical presets, and a simple desktop interface.</p>
+  <h3>Modern videos. Old-school hardware.</h3>
+  <p><strong>Convert your videos into PlayStation 2-friendly AVI files.</strong><br />Batch conversion · Practical presets · Windows and Linux</p>
 
   <p>
-    <a href="https://github.com/bynerixx/ps2vc/stargazers"><img src="https://img.shields.io/github/stars/bynerixx/ps2vc?style=flat-square&color=1677d2" alt="GitHub stars" /></a>
-    <a href="https://github.com/bynerixx/ps2vc/blob/main/LICENSE"><img src="https://img.shields.io/github/license/bynerixx/ps2vc?style=flat-square&color=e8dfc9&label=license" alt="MIT license" /></a>
-    <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-20242d?style=flat-square" alt="Windows and Linux" />
-    <img src="https://img.shields.io/badge/C%2B%2B-17-1677d2?style=flat-square" alt="C++17" />
-    <a href="https://github.com/bynerixx/ps2vc/commits/main"><img src="https://img.shields.io/github/last-commit/bynerixx/ps2vc?style=flat-square&color=20242d" alt="Last commit" /></a>
+    <a href="https://github.com/bynerixx/ps2vc/stargazers"><img src="https://img.shields.io/github/stars/bynerixx/ps2vc?style=for-the-badge&logo=github&logoColor=white&color=20242d" alt="GitHub stars" /></a>
+    <a href="https://github.com/bynerixx/ps2vc/blob/main/LICENSE"><img src="https://img.shields.io/github/license/bynerixx/ps2vc?style=for-the-badge&label=license&color=e8dfc9" alt="MIT license" /></a>
+    <img src="https://img.shields.io/badge/Windows-supported-1677d2?style=for-the-badge&logo=windows&logoColor=white" alt="Windows supported" />
+    <img src="https://img.shields.io/badge/Linux-supported-20242d?style=for-the-badge&logo=linux&logoColor=white" alt="Linux supported" />
+    <img src="https://img.shields.io/badge/C%2B%2B-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++17" />
   </p>
 
   <p>
+    <a href="#overview">Overview</a> ·
     <a href="#features">Features</a> ·
-    <a href="#the-workflow">Workflow</a> ·
+    <a href="#workflow">Workflow</a> ·
     <a href="#output-profile">Output profile</a> ·
-    <a href="#build-from-source">Build</a> ·
-    <a href="#playing-on-a-ps2">PS2 playback</a>
+    <a href="#get-started">Get started</a> ·
+    <a href="#build-from-source">Build</a>
   </p>
 </div>
 
 ---
 
-## A little bridge between eras
+## <img src="https://api.iconify.design/tabler/device-gamepad-2.svg?color=%231677d2" width="24" height="24" align="absmiddle" alt="" /> Overview
 
-PS2VC is a lightweight desktop converter for **Windows and Linux**. It takes supported modern video files and converts them into **AVI files using MPEG-4 video with the Xvid FourCC and MP3 stereo audio**, targeting compatible PlayStation 2 homebrew media players such as **SMS (Simple Media System)**.
+**PS2VC** is a lightweight desktop video converter for **Windows and Linux**. It converts supported video files into AVI files intended for playback on a PlayStation 2 through compatible homebrew media players such as **SMS (Simple Media System)**.
 
-No complicated command-line recipes. Add your videos, pick a profile, choose the quality, and let PS2VC handle the conversion queue.
-
-## Features
-
-| | Feature | What it does |
-|:--:|---|---|
-| `01` | **Batch queue** | Add multiple videos and process them in one run. |
-| `02` | **PS2-oriented AVI** | Creates AVI files with MPEG-4/Xvid-tagged video and MP3 audio. |
-| `03` | **Ready-made profiles** | NTSC, PAL, and a lighter 512×384 preset. |
-| `04` | **Custom dimensions** | Set even dimensions within the supported 160–720 × 128–576 range. |
-| `05` | **Quality choices** | Pick 1000, 1500, or 2000 kbps video bitrate. |
-| `06` | **Aspect-ratio handling** | Fits the picture and pads the frame instead of simply stretching it. |
-| `07` | **Progress and cancel** | Follow conversion progress and cancel a running batch. |
-| `08` | **Safer file naming** | Keeps the source untouched and avoids overwriting an existing output. |
-
-**Accepted input extensions:** `.mp4`, `.m4v`, and `.mkv`.
-
-## The workflow
+Choose your videos, select a profile, set the quality, and convert. PS2VC manages the batch queue and creates new output files without replacing your original videos.
 
 <div align="center">
-  <img src="assets/ps2vc-workflow.png" alt="Video files pass through PS2VC and become playable media for a PlayStation 2 setup" width="100%" />
-  <p><sub>FROM YOUR DESKTOP LIBRARY TO YOUR PS2 SETUP.</sub></p>
+  <table>
+    <tr>
+      <td align="center" width="25%">
+        <img src="https://api.iconify.design/tabler/folder-video.svg?color=%231677d2" width="34" height="34" alt="Video queue" />
+        <br /><strong>Batch queue</strong><br /><sub>Multiple videos</sub>
+      </td>
+      <td align="center" width="25%">
+        <img src="https://api.iconify.design/tabler/device-gamepad-2.svg?color=%231677d2" width="34" height="34" alt="PlayStation 2" />
+        <br /><strong>PS2 target</strong><br /><sub>AVI · MPEG-4 · MP3</sub>
+      </td>
+      <td align="center" width="25%">
+        <img src="https://api.iconify.design/tabler/sliders.svg?color=%231677d2" width="34" height="34" alt="Presets" />
+        <br /><strong>Presets</strong><br /><sub>NTSC · PAL · Light</sub>
+      </td>
+      <td align="center" width="25%">
+        <img src="https://api.iconify.design/tabler/device-desktop.svg?color=%231677d2" width="34" height="34" alt="Desktop app" />
+        <br /><strong>Desktop app</strong><br /><sub>Windows · Linux</sub>
+      </td>
+    </tr>
+  </table>
 </div>
 
-1. **Add** one or more supported video files.
-2. **Choose** a resolution preset or enter custom dimensions.
-3. **Set** the video bitrate to Small, Normal, or High.
-4. **Convert** and track progress in the app.
-5. **Transfer** the resulting AVI files to media supported by your PS2 homebrew player.
+## <img src="https://api.iconify.design/tabler/sparkles.svg?color=%231677d2" width="24" height="24" align="absmiddle" alt="" /> Features
 
-## Output profile
+| Icon | Feature | What it does |
+|:---:|---|---|
+| <img src="https://api.iconify.design/tabler/folder-video.svg?color=%231677d2" width="25" height="25" alt="Queue" /> | **Batch conversion** | Add several videos and process them in one run. |
+| <img src="https://api.iconify.design/tabler/file-video.svg?color=%231677d2" width="25" height="25" alt="AVI" /> | **PS2-oriented AVI** | MPEG-4 video with the `XVID` FourCC tag, plus MP3 stereo audio. |
+| <img src="https://api.iconify.design/tabler/aspect-ratio.svg?color=%231677d2" width="25" height="25" alt="Resolution" /> | **Resolution presets** | NTSC 640×480, PAL 720×576, and Light 512×384. |
+| <img src="https://api.iconify.design/tabler/ruler-measure.svg?color=%231677d2" width="25" height="25" alt="Dimensions" /> | **Custom dimensions** | Set even width and height values within the supported range. |
+| <img src="https://api.iconify.design/tabler/adjustments-horizontal.svg?color=%231677d2" width="25" height="25" alt="Quality" /> | **Quality control** | Select 1000, 1500, or 2000 kbps video bitrate. |
+| <img src="https://api.iconify.design/tabler/crop.svg?color=%231677d2" width="25" height="25" alt="Aspect ratio" /> | **Aspect-ratio handling** | Fits the picture and pads the frame instead of stretching it. |
+| <img src="https://api.iconify.design/tabler/progress.svg?color=%231677d2" width="25" height="25" alt="Progress" /> | **Progress feedback** | Follow conversion progress while files are processed. |
+| <img src="https://api.iconify.design/tabler/player-stop.svg?color=%231677d2" width="25" height="25" alt="Cancel" /> | **Cancel control** | Stop an active conversion batch. |
+| <img src="https://api.iconify.design/tabler/list-x.svg?color=%231677d2" width="25" height="25" alt="Queue management" /> | **Queue management** | Clear the list or right-click an item to remove it. |
+| <img src="https://api.iconify.design/tabler/shield-check.svg?color=%231677d2" width="25" height="25" alt="Safe output" /> | **Non-destructive output** | Keeps the source file and avoids overwriting existing converted files. |
 
-PS2VC uses the following built-in presets and encoding settings:
+**Input formats:** `.mp4`, `.MP4`, `.m4v`, `.mkv`.
 
-| Profile | Output size | Frame rate target |
+## <img src="https://api.iconify.design/tabler/arrows-right-left.svg?color=%231677d2" width="24" height="24" align="absmiddle" alt="" /> Workflow
+
+<div align="center">
+  <img src="assets/ps2vc-workflow.png" alt="Video files flow through PS2VC and onward to a PlayStation 2 and CRT television" width="100%" />
+  <p><sub>YOUR VIDEO LIBRARY / PS2VC / YOUR PLAYSTATION 2 SETUP</sub></p>
+</div>
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="20%">
+        <img src="https://api.iconify.design/tabler/folder-plus.svg?color=%231677d2" width="30" height="30" alt="Add" />
+        <br /><strong>01 · Add</strong><br /><sub>Select video files</sub>
+      </td>
+      <td align="center" width="20%">
+        <img src="https://api.iconify.design/tabler/aspect-ratio.svg?color=%231677d2" width="30" height="30" alt="Choose" />
+        <br /><strong>02 · Choose</strong><br /><sub>Pick a resolution</sub>
+      </td>
+      <td align="center" width="20%">
+        <img src="https://api.iconify.design/tabler/adjustments.svg?color=%231677d2" width="30" height="30" alt="Tune" />
+        <br /><strong>03 · Tune</strong><br /><sub>Select quality</sub>
+      </td>
+      <td align="center" width="20%">
+        <img src="https://api.iconify.design/tabler/settings.svg?color=%231677d2" width="30" height="30" alt="Convert" />
+        <br /><strong>04 · Convert</strong><br /><sub>Track progress</sub>
+      </td>
+      <td align="center" width="20%">
+        <img src="https://api.iconify.design/tabler/device-tv.svg?color=%231677d2" width="30" height="30" alt="Play" />
+        <br /><strong>05 · Play</strong><br /><sub>Use a PS2 media player</sub>
+      </td>
+    </tr>
+  </table>
+</div>
+
+## <img src="https://api.iconify.design/tabler/settings-2.svg?color=%231677d2" width="24" height="24" align="absmiddle" alt="" /> Output profile
+
+### Built-in presets
+
+| Preset | Output dimensions | Frame-rate target |
 |---|---:|---:|
-| NTSC · Recommended | 640 × 480 | 29.97 fps |
-| PAL | 720 × 576 | 25 fps |
-| Light | 512 × 384 | 29.97 fps |
-| Custom | Even dimensions: 160–720 × 128–576 | Selected automatically from the chosen height |
+| **NTSC · Recommended** | `640 × 480` | `29.97 fps` |
+| **PAL** | `720 × 576` | `25 fps` |
+| **Light** | `512 × 384` | `29.97 fps` |
+| **Custom** | Even dimensions: `160–720 × 128–576` | Selected from output height |
 
-| Encoding field | Setting |
+### Encoding details
+
+| Setting | Output |
 |---|---|
 | Container | AVI |
-| Video | MPEG-4 (`XVID` tag), `yuv420p` |
-| Video bitrate options | 1000 / 1500 / 2000 kbps |
-| Audio | MP3, 128 kbps, 48 kHz, stereo |
+| Video codec | MPEG-4 (`XVID` tag) |
+| Pixel format | `yuv420p` |
+| Video bitrate | `1000` / `1500` / `2000` kbps |
+| Audio codec | MP3 · `128 kbps` · `48 kHz` · Stereo |
 
-> **Having playback trouble?** Try the **Light 512 × 384** preset and **1000 kbps** quality first. Actual playback can also depend on the media player and the video source.
+> **Playback tip:** If a video stutters, try the **Light · 512×384** preset with **1000 kbps** quality. Playback compatibility also depends on the media player and the source video.
 
-## Quick start
+## <img src="https://api.iconify.design/tabler/download.svg?color=%231677d2" width="24" height="24" align="absmiddle" alt="" /> Get started
 
-1. Launch `ps2vc`.
-2. Select **Add videos…** and choose your `.mp4`, `.m4v`, or `.mkv` files.
-3. Choose a resolution and quality.
-4. Press **Convert**.
-5. Find the converted files next to their originals.
+### Download a release
 
-PS2VC writes a new file beside each source:
+When a packaged version is published, it will be available on the **[GitHub Releases page](https://github.com/bynerixx/ps2vc/releases)**.
 
-```text
-my-video.mp4       → my-video_ps2.avi
+> No packaged release is currently published. Use the build instructions below to compile PS2VC from source.
+
+### Windows
+
+1. Download and extract the Windows package when a release is available.
+2. Keep `ps2vc.exe`, `ffmpeg.exe`, and `ffprobe.exe` in the same folder.
+3. Run `ps2vc.exe`.
+
+### Linux · Ubuntu / Debian
+
+Install FLTK runtime libraries:
+
+```bash
+sudo apt install libfltk1.3
 ```
 
-If that output name already exists, PS2VC chooses the next available name instead of replacing it:
+Keep `ps2vc`, `ffmpeg`, and `ffprobe` together, then run:
 
-```text
-my-video_ps2_2.avi
-my-video_ps2_3.avi
+```bash
+chmod +x ps2vc ffmpeg ffprobe
+./ps2vc
 ```
 
-## Playing on a PS2
+### First conversion
 
-PS2VC prepares the video files; it is **not** a media player for the console itself. To watch the output, use a compatible PS2 homebrew media player — for example, **SMS (Simple Media System)**.
+1. Click **Add videos…** and select one or more supported files.
+2. Choose a resolution preset — or select **Custom**.
+3. Select **Small**, **Normal**, or **High** quality.
+4. Click **Convert** and follow the progress bar.
+5. Find the new AVI files beside the source videos.
 
-A typical USB workflow is:
+Example output names:
 
-1. Prepare a USB drive with a filesystem and layout supported by your PS2 setup.
+```text
+my-video.mp4       -> my-video_ps2.avi
+my-video_ps2.avi   already exists -> my-video_ps2_2.avi
+```
+
+## <img src="https://api.iconify.design/tabler/device-gamepad-2.svg?color=%231677d2" width="24" height="24" align="absmiddle" alt="" /> Playing videos on a PS2
+
+PS2VC creates the video files; it is **not** a media player for the console. Use compatible PS2 homebrew media software such as **SMS (Simple Media System)**.
+
+A common USB workflow:
+
+1. Prepare a USB drive using a filesystem and layout supported by your PS2 setup.
 2. Copy the converted `_ps2.avi` files to the drive.
 3. Connect it to the console.
-4. Open the files from your compatible homebrew media player.
+4. Open the files using your compatible homebrew media player.
 
-Compatibility can vary with the player, source file, and encoding settings, so test a short clip first.
+<sub>Compatibility can vary by player, storage setup, video source, and encoding settings. Test a short clip before converting a large library.</sub>
 
-## Build from source
+## <img src="https://api.iconify.design/tabler/terminal-2.svg?color=%231677d2" width="24" height="24" align="absmiddle" alt="" /> Build from source
 
-The project includes a Makefile for building **Linux and Windows targets from Linux**. The Windows target uses the MinGW-w64 cross-compiler.
+PS2VC's Makefile can build **Linux and Windows targets from Linux**. The Windows target uses the MinGW-w64 cross-compiler.
 
-### 1. Install build dependencies
+### 1. Install dependencies
 
-On Ubuntu or Debian-based systems:
+On Ubuntu or Debian:
 
 ```bash
 sudo apt update
 sudo apt install g++ make cmake git curl unzip xz-utils libfltk1.3-dev mingw-w64
 ```
 
-### 2. Build
+### 2. Build the application
 
 ```bash
-make            # Build Linux and Windows
-make linux      # Build the Linux version only
-make windows    # Cross-build the Windows version only
+make            # Linux + Windows
+make linux      # Linux only
+make windows    # Windows only
 ```
 
-### 3. Run
+The first build needs an internet connection to download FFmpeg. The Windows build also downloads and builds FLTK 1.3.11 for the MinGW-w64 target.
+
+### 3. Run the Linux build
 
 ```bash
 ./dist/linux/ps2vc
 ```
 
-The Windows executable is created at:
+The Windows executable is created here:
 
 ```text
 dist/windows/ps2vc.exe
 ```
 
-### Build outputs
+### Build output layout
 
 ```text
 dist/
@@ -161,40 +235,51 @@ dist/
     └── FFMPEG-LICENSE.txt
 ```
 
-The Makefile downloads the required FFmpeg build during the first build. The Windows build also fetches and builds FLTK 1.3.11 for the MinGW-w64 target. **An internet connection is required for the initial dependency downloads.** Keep the bundled `ffmpeg` and `ffprobe` executables beside the PS2VC application.
-
-Clean generated build outputs:
+### Clean build files
 
 ```bash
 make clean       # Remove dist/
 make distclean   # Remove dist/ and downloaded dependencies
 ```
 
-## Under the hood
+## <img src="https://api.iconify.design/tabler/code.svg?color=%231677d2" width="24" height="24" align="absmiddle" alt="" /> Built with
 
-| Component | Role |
+<div align="center">
+  <p>
+    <img src="https://img.shields.io/badge/C%2B%2B-17-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" alt="C++17" />
+    <img src="https://img.shields.io/badge/FLTK-GUI-303030?style=for-the-badge" alt="FLTK" />
+    <img src="https://img.shields.io/badge/FFmpeg-Media%20engine-007808?style=for-the-badge&logo=ffmpeg&logoColor=white" alt="FFmpeg" />
+    <img src="https://img.shields.io/badge/Make-Build-6D9E3F?style=for-the-badge&logo=gnu&logoColor=white" alt="GNU Make" />
+  </p>
+</div>
+
+| Tool | Purpose |
 |---|---|
-| **C++17** | Application and conversion workflow |
-| **FLTK** | Native desktop user interface |
+| **C++17** | Application logic and conversion workflow |
+| **FLTK** | Desktop user interface |
 | **FFmpeg / ffprobe** | Media probing, video encoding, and audio encoding |
-| **Make** | Linux and Windows build targets |
+| **GNU Make** | Build targets and dependency steps |
 | **MinGW-w64** | Windows cross-compilation from Linux |
 
-## Credits & legal
+## <img src="https://api.iconify.design/tabler/messages.svg?color=%231677d2" width="24" height="24" align="absmiddle" alt="" /> Issues and contributions
+
+Found a bug, have a playback result to share, or want to improve PS2VC?
+
+- **Bug reports:** [Open an issue](https://github.com/bynerixx/ps2vc/issues/new)
+- **Ideas:** [Open an issue](https://github.com/bynerixx/ps2vc/issues/new)
+
+## <img src="https://api.iconify.design/tabler/license.svg?color=%231677d2" width="24" height="24" align="absmiddle" alt="" /> License and credits
+
+PS2VC's source code is distributed under the **MIT License**. See [`LICENSE`](LICENSE).
 
 - [FFmpeg](https://ffmpeg.org/) — media processing.
 - [BtbN FFmpeg Builds](https://github.com/BtbN/FFmpeg-Builds) — prebuilt FFmpeg binaries used by the Makefile.
 - [FLTK](https://www.fltk.org/) — Fast Light Toolkit.
-
-PS2VC's source code is distributed under the **MIT License**. See [`LICENSE`](LICENSE).
+- [Tabler Icons](https://tabler.io/icons) — interface icons, distributed under the MIT License and served through [Iconify](https://iconify.design/).
 
 The FFmpeg binaries included in build outputs are separately licensed under **GPL v3**; the corresponding `FFMPEG-LICENSE.txt` is generated alongside them. FFmpeg is not relicensed under the project's MIT License.
 
 PlayStation and PS2 are trademarks of Sony Interactive Entertainment. PS2VC is an independent community project and is **not affiliated with, endorsed by, or sponsored by Sony**.
-
-## Issues & contributions
-
-Found a bug, have a compatibility report, or want to improve PS2VC? Open an issue or start a discussion in the [GitHub repository](https://github.com/bynerixx/ps2vc).
 
 <div align="center">
   <sub>KEEP THE OLD HARDWARE PLAYING.</sub>
