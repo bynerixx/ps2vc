@@ -10,6 +10,8 @@
 #include <FL/Fl_Menu_Item.H>
 #include <FL/Fl_Native_File_Chooser.H>
 #include <FL/fl_ask.H>
+#include <FL/Fl_Output.H>
+#include <FL/fl_draw.H>
 #include <atomic>
 #include <cstdlib>
 #include <filesystem>
@@ -145,6 +147,7 @@ static const Preset presets[] = {
 static const int bitrates[] = {1000, 1500, 2000};
 
 static std::vector<string> files;
+static Fl_Output* outDir;  // empty = next to the source video
 static bool busy = false, closing = false;
 
 // File list with a right-click "Remove" menu
@@ -200,7 +203,7 @@ static void post(int percent, string text = "", string error = "", bool done = f
     Fl::awake(onMsg, new Msg{percent, std::move(text), std::move(error), done});
 }
 
-static void convert(std::vector<string> in, Preset p, int kbps) {
+static void convert(std::vector<string> in, Preset p, int kbps, string outdir) {
     size_t ok = 0;
     string errors;
     for (size_t i = 0; i < in.size() && !cancelled; ++i) {
@@ -208,9 +211,10 @@ static void convert(std::vector<string> in, Preset p, int kbps) {
         try {
             fs::path src = fs::u8path(in[i]);
             string stem = src.stem().u8string();
-            fs::path out = src.parent_path() / fs::u8path(stem + "_ps2.avi");
+            fs::path folder = outdir.empty() ? src.parent_path() : fs::u8path(outdir);
+            fs::path out = folder / fs::u8path(stem + "_ps2.avi");
             for (int k = 2; fs::exists(out); ++k)
-                out = src.parent_path() / fs::u8path(stem + "_ps2_" + std::to_string(k) + ".avi");
+                out = folder / fs::u8path(stem + "_ps2_" + std::to_string(k) + ".avi");
             double duration = 0, fps = 0;
             run({tool("ffprobe"), "-v", "error", "-select_streams", "v:0", "-show_entries",
                  "stream=avg_frame_rate:format=duration", "-of", "default=nw=1", in[i]},
@@ -273,6 +277,12 @@ static void onAdd(Fl_Widget*, void*) {
         list->add(fs::u8path(files.back()).filename().u8string().c_str());
     }
 }
+static void onBrowse(Fl_Widget*, void*) {
+    Fl_Native_File_Chooser fc;
+    fc.type(Fl_Native_File_Chooser::BROWSE_DIRECTORY);
+    if (fc.show() == 0) outDir->value(fc.filename());
+}
+static void onReset(Fl_Widget*, void*) { outDir->value(""); }
 static void onClear(Fl_Widget*, void*) { files.clear(); list->clear(); }
 static const int CUSTOM = 3;  // index after the fixed presets
 static void onPreset(Fl_Widget*, void*) {
@@ -300,16 +310,26 @@ static void onGo(Fl_Widget*, void*) {
     goBtn->label("Cancel");
     addBtn->deactivate();
     clearBtn->deactivate();
-    worker = std::thread(convert, files, p, bitrates[quality->value()]);
+    worker = std::thread(convert, files, p, bitrates[quality->value()], string(outDir->value()));
 }
 static void onClose(Fl_Widget*, void*) {
     if (!busy) { win->hide(); return; }
     closing = cancelled = true;
 }
 
+// Dark navy with bright blue accents
+static void theme() {
+    Fl::scheme("gtk+");
+    Fl::background(20, 30, 70);
+    Fl::background2(8, 12, 36);
+    Fl::foreground(225, 235, 255);
+    Fl::set_color(FL_SELECTION_COLOR, 0, 112, 209);
+}
+
 int main(int argc, char** argv) {
     Fl::lock();
-    win = new Fl_Window(480, 424, "ps2vc");
+    theme();
+    win = new Fl_Window(480, 458, "ps2vc");
     addBtn = new Fl_Button(10, 10, 120, 28, "Add videos...");
     clearBtn = new Fl_Button(350, 10, 120, 28, "Clear list");
     list = new FileList(10, 46, 460, 170);
@@ -327,16 +347,30 @@ int main(int argc, char** argv) {
     quality = new Fl_Choice(100, 294, 370, 28, "Quality");
     quality->add("Small (1000k)|Normal (1500k)|High (2000k)");
     quality->value(1);
-    bar = new Fl_Progress(10, 332, 460, 20);
+    bar = new Fl_Progress(10, 366, 460, 20);
     bar->maximum(100);
-    bar->selection_color(FL_DARK_GREEN);
-    status = new Fl_Box(10, 356, 460, 22, "Output is saved next to the source file.");
-    goBtn = new Fl_Button(10, 384, 460, 30, "Convert");
+    bar->selection_color(fl_rgb_color(0, 160, 255));
+    status = new Fl_Box(10, 390, 460, 22, "Leave Save to empty to use the source folder.");
+    goBtn = new Fl_Button(10, 418, 460, 30, "Convert");
+    outDir = new Fl_Output(100, 328, 230, 28, "Save to");
+    Fl_Button* browseBtn = new Fl_Button(336, 328, 80, 28, "Browse...");
+    Fl_Button* resetBtn = new Fl_Button(420, 328, 50, 28, "Reset");
+    browseBtn->callback(onBrowse);
+    resetBtn->callback(onReset);
+    Fl_Button* blue[] = {addBtn, clearBtn, browseBtn, resetBtn, goBtn};
+    for (auto* b : blue) {
+        b->color(fl_rgb_color(0, 90, 180));
+        b->labelcolor(FL_WHITE);
+    }
     addBtn->callback(onAdd);
     clearBtn->callback(onClear);
     goBtn->callback(onGo);
     win->callback(onClose);
     win->end();
+#ifdef _WIN32
+    if (HICON ico = LoadIconW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(101)))
+        win->icon((const void*)ico);
+#endif
     win->show(argc, argv);
     return Fl::run();
 }

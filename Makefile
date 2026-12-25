@@ -10,6 +10,10 @@ WINFLTK := deps/fltk-win
 L := dist/linux
 W := dist/windows
 
+# The icon is embedded in the .exe only if assets/icon.ico exists
+ICON := $(wildcard assets/icon.ico)
+ICON_OBJ := $(if $(ICON),deps/icon.o)
+
 all: linux windows
 linux: $(L)/ps2vc $(L)/ffmpeg
 windows: $(W)/ps2vc.exe $(W)/ffmpeg.exe
@@ -30,9 +34,14 @@ $(WINFLTK)/lib/libfltk.a:
 > cmake --build deps/fltk-build -j$$(nproc)
 > cmake --install deps/fltk-build
 
-$(W)/ps2vc.exe: main.cpp $(WINFLTK)/lib/libfltk.a
+deps/icon.o: assets/icon.ico
+> mkdir -p deps
+> echo '101 ICON "assets/icon.ico"' > deps/icon.rc
+> x86_64-w64-mingw32-windres deps/icon.rc -o $@
+
+$(W)/ps2vc.exe: main.cpp $(WINFLTK)/lib/libfltk.a $(ICON_OBJ)
 > mkdir -p $(W)
-> $(WINCXX) -std=c++17 -O2 -I$(WINFLTK)/include -DWIN32 $< -o $@ -static -mwindows \
+> $(WINCXX) -std=c++17 -O2 -I$(WINFLTK)/include -DWIN32 $< $(ICON_OBJ) -o $@ -static -mwindows \
 >   -L$(WINFLTK)/lib -lfltk -lole32 -luuid -lcomctl32 -lcomdlg32 -lgdi32
 
 deps/$(FF_WIN) deps/$(FF_LIN):
