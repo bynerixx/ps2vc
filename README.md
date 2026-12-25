@@ -125,7 +125,7 @@ If an output filename already exists, PS2VC adds a number rather than replacing 
 
 <blockquote>
   <strong>Current release: v1.0.0-beta</strong><br />
-  This is a pre-release build. Read the release notes and report compatibility issues before relying on it for a large video library.
+  Read the release notes and report compatibility issues before relying on it for a large video library.
 </blockquote>
 
 <div align="center">
