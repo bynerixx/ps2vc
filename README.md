@@ -5,7 +5,7 @@
   <p><strong>Convert your videos into PlayStation 2-friendly AVI files.</strong><br />Batch conversion · Practical presets · Windows and Linux</p>
 
   <p>
-    <a href="https://github.com/bynerixx/ps2vc/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/version-v1.2.0--beta-1677d2?style=for-the-badge" alt="Version v1.2.0 beta" /></a>
+    <a href="https://github.com/bynerixx/ps2vc/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/version-v1.2.0-1677d2?style=for-the-badge" alt="Version v1.2.0" /></a>
     <a href="https://github.com/bynerixx/ps2vc/stargazers"><img src="https://img.shields.io/github/stars/bynerixx/ps2vc?style=for-the-badge&logo=github&logoColor=white&color=20242d" alt="GitHub stars" /></a>
     <a href="https://github.com/bynerixx/ps2vc/blob/main/LICENSE"><img src="https://img.shields.io/github/license/bynerixx/ps2vc?style=for-the-badge&label=license&color=e8dfc9" alt="MIT license" /></a>
     <img src="https://img.shields.io/badge/Windows-supported-1677d2?style=for-the-badge&logo=windows&logoColor=white" alt="Windows supported" />
