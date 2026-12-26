@@ -1,4 +1,4 @@
-# ps2vc Wiki
+# PS2VC Wiki
 
 ## Contents
 - [Quick start](#quick-start)
