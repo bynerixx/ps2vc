@@ -5,7 +5,7 @@
   <p><strong>Convert your videos into PlayStation 2-friendly AVI files.</strong><br />Batch conversion · Practical presets · Windows and Linux</p>
 
   <p>
-    <a href="https://github.com/bynerixx/ps2vc/releases/tag/v1.0.0-beta"><img src="https://img.shields.io/badge/version-v1.0.0--beta-1677d2?style=for-the-badge" alt="Version v1.0.0 beta" /></a>
+    <a href="https://github.com/bynerixx/ps2vc/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/version-v1.2.0--beta-1677d2?style=for-the-badge" alt="Version v1.2.0 beta" /></a>
     <a href="https://github.com/bynerixx/ps2vc/stargazers"><img src="https://img.shields.io/github/stars/bynerixx/ps2vc?style=for-the-badge&logo=github&logoColor=white&color=20242d" alt="GitHub stars" /></a>
     <a href="https://github.com/bynerixx/ps2vc/blob/main/LICENSE"><img src="https://img.shields.io/github/license/bynerixx/ps2vc?style=for-the-badge&label=license&color=e8dfc9" alt="MIT license" /></a>
     <img src="https://img.shields.io/badge/Windows-supported-1677d2?style=for-the-badge&logo=windows&logoColor=white" alt="Windows supported" />
@@ -124,21 +124,21 @@ If an output filename already exists, PS2VC adds a number rather than replacing 
 <h2><img src="assets/icons/download.png" width="30" height="30" align="middle" alt="" /> Downloads</h2>
 
 <blockquote>
-  <strong>Current release: v1.0.0-beta</strong><br />
+  <strong>Current release: v1.2.0</strong><br />
   Read the release notes and report compatibility issues before relying on it for a large video library.
 </blockquote>
 
 <div align="center">
   <p>
-    <a href="https://github.com/bynerixx/ps2vc/releases/download/v1.0.0-beta/ps2vc-windows-x86_64-v1.0.0.zip"><img src="https://img.shields.io/badge/Download-Windows-1677d2?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows build" /></a>
-    <a href="https://github.com/bynerixx/ps2vc/releases/download/v1.0.0-beta/ps2vc-linux-x86_64-v1.0.0.tar.gz"><img src="https://img.shields.io/badge/Download-Linux-20242d?style=for-the-badge&logo=linux&logoColor=white" alt="Download Linux build" /></a>
+    <a href="https://github.com/bynerixx/ps2vc/releases/download/v1.2.0/ps2vc-windows-x86_64-v1.2.0.zip"><img src="https://img.shields.io/badge/Download-Windows-1677d2?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows build" /></a>
+    <a href="https://github.com/bynerixx/ps2vc/releases/download/v1.2.0/ps2vc-linux-x86_64-v1.2.0.tar.gz"><img src="https://img.shields.io/badge/Download-Linux-20242d?style=for-the-badge&logo=linux&logoColor=white" alt="Download Linux build" /></a>
   </p>
-  <p><a href="https://github.com/bynerixx/ps2vc/releases/tag/v1.0.0-beta">View release details and all assets</a></p>
+  <p><a href="https://github.com/bynerixx/ps2vc/releases/tag/v1.2.0">View release details and all assets</a></p>
 </div>
 
 ### Windows
 
-1. Download and extract `ps2vc-windows-x86_64-v1.0.0.zip`.
+1. Download and extract `ps2vc-windows-x86_64-v1.2.0.zip`.
 2. Keep `ps2vc.exe`, `ffmpeg.exe`, and `ffprobe.exe` together in the same folder.
 3. Run `ps2vc.exe`.
 
